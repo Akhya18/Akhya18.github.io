@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Akhya Shukla — Risk & Cloud Professional</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F7F4EF;
+      --ink: #1A1814;
+      --ink-soft: #4A4740;
+      --accent: #C8622A;
+      --accent-light: #F0DDD3;
+      --line: #E2DDD6;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 4rem;
+      background: rgba(247,244,239,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 5rem;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 4rem;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 5vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 0.85rem 2rem;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+    .btn-secondary {
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      padding: 0.85rem 2rem;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem;
+      position: relative;
+      animation: fadeUp 0.9s 0.15s ease both;
+    }
+
+    .hero-card {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 3rem;
+      width: 100%;
+      max-width: 380px;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 12px; left: 12px;
+      right: -12px; bottom: -12px;
+      border: 1px solid var(--accent);
+      z-index: -1;
+    }
+
+    .card-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-number {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-text {
+      font-size: 0.8rem;
+      color: rgba(247,244,239,0.6);
+      margin-bottom: 2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .card-divider { height: 1px; background: rgba(247,244,239,0.15); margin-bottom: 2rem; }
+
+    .card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(247,244,239,0.5); margin-bottom: 0.2rem; }
+    .stat-value { font-family: var(--serif); font-size: 1.5rem; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 4rem; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-num {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      color: var(--ink);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* ── ABOUT ── */
+    #about { border-top: 1px solid var(--line); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .about-text p strong { color: var(--ink); font-weight: 500; }
+
+    .about-highlights { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .highlight-item {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      background: white;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .highlight-item:hover { border-color: var(--accent); transform: translateX(6px); }
+
+    .highlight-icon { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .highlight-title { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .highlight-desc { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: white; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .exp-list { display: flex; flex-direction: column; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--line);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-meta { padding-top: 0.25rem; }
+
+    .exp-company {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .exp-date {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .exp-role {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .exp-desc {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── SKILLS ── */
+    #skills { border-top: 1px solid var(--line); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .skill-group {
+      padding: 2rem;
+      border: 1px solid var(--line);
+      background: white;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .skill-group:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+    .skill-group-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .cert-badge {
+      padding: 0.6rem 1.25rem;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: white; border-top: 1px solid var(--line); }
+
+    .projects-intro {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      max-width: 600px;
+      margin-bottom: 3rem;
+      line-height: 1.75;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      border: 1px solid var(--line);
+      padding: 2rem;
+      transition: transform 0.2s, border-color 0.2s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      background: var(--cream);
+    }
+
+    .project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-icon { font-size: 1.5rem; }
+
+    .project-status {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .project-name {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tech-chip {
+      font-size: 0.68rem;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+
+    .github-cta {
+      margin-top: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .github-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 0.2rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .github-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ── CONTACT ── */
+    #contact { border-top: 1px solid var(--line); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-heading {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-heading em { font-style: italic; color: var(--accent); }
+
+    .contact-subtext {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.9rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--line);
+      background: white;
+      transition: all 0.2s;
+    }
+
+    .contact-link-item:hover { border-color: var(--accent); color: var(--accent); transform: translateX(6px); }
+
+    .contact-link-icon { font-size: 1.1rem; }
+    .contact-link-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); display: block; }
+    .contact-link-value { font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 2rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      section { padding: 4rem 2rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Akhya Shukla</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <p class="hero-tag">Risk · Cloud · Data · Audit</p>
+      <h1 class="hero-name">Akhya<br/><em>Shukla</em></h1>
+      <p class="hero-desc">
+        Senior compliance and cloud risk professional with 7+ years bridging the gap between technology transformation and governance — from Google Cloud migrations to enterprise risk frameworks at Truist Financial.
+      </p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn-primary">View Experience</a>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <p class="card-label">Career Snapshot</p>
+        <p class="card-number">7+</p>
+        <p class="card-text">Years in Risk, Cloud & Compliance</p>
+        <div class="card-divider"></div>
+        <div class="card-stats">
+          <div>
+            <p class="stat-label">Certifications</p>
+            <p class="stat-value">6+</p>
+          </div>
+          <div>
+            <p class="stat-label">Cloud Platforms</p>
+            <p class="stat-value">AWS · GCP</p>
+          </div>
+          <div>
+            <p class="stat-label">Current Role</p>
+            <p class="stat-value" style="font-size:1rem; line-height:1.3">VP, Truist Financial</p>
+          </div>
+          <div>
+            <p class="stat-label">Education</p>
+            <p class="stat-value" style="font-size:1rem; line-height:1.3">MS Data Science</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a risk and compliance professional who sits at the <strong>intersection of technology and governance</strong>. My career has taken me from functional testing at Accenture in Mumbai, to cloud infrastructure consulting at AWS and Google, to leading enterprise risk programs at one of the largest US banks.</p>
+        <p>What sets me apart is my ability to <strong>speak both languages</strong> — I can assess a cloud architecture for compliance gaps and then communicate risk exposure clearly to executive leadership. I've built attestation frameworks used by 100+ control testers, led multi-million dollar cloud migrations, and mapped complex environments against NIST, GDPR, PCI, and HIPAA standards.</p>
+        <p>I hold an <strong>MS in Data Science & Analytics</strong> from Georgia State University and six cloud and agile certifications across AWS and GCP — because I believe understanding the technology deeply makes you a far better auditor and risk advisor.</p>
+      </div>
+      <div class="about-highlights reveal">
+        <div class="highlight-item">
+          <div class="highlight-icon">🏛️</div>
+          <div class="highlight-title">Enterprise Risk & Compliance</div>
+          <div class="highlight-desc">SOX, internal controls, issue validation, and control environment monitoring at scale — currently VP at Truist Financial.</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">☁️</div>
+          <div class="highlight-title">Cloud Security & Migration</div>
+          <div class="highlight-desc">Pre-migration risk assessments, IAM governance, and compliance gap analysis for AWS and GCP enterprise environments.</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">📊</div>
+          <div class="highlight-title">Data-Driven Audit</div>
+          <div class="highlight-desc">Leveraging SQL, SAS, Tableau, and Power BI to surface trends, anomalies, and control weaknesses through data analytics.</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🎓</div>
+          <div class="highlight-title">MS Data Science & Analytics</div>
+          <div class="highlight-desc">Georgia State University — 3.83 GPA, First Division with Honors. Bridging quantitative rigor with real-world risk practice.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <p class="exp-company">Truist Financial</p>
+          <p class="exp-date">Apr 2025 – Present</p>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Vice President, Enterprise Internal Monitoring & Control Testing</h3>
+          <p class="exp-desc">Leading execution of testing and compliance monitoring indicators across business units. Built a Risk Mitigation Attestation template for shared controls covering 50+ associated risks used by 100+ control testers enterprise-wide. Primary tester for Issue Validation controls, partnering with first line of defense and Business Unit Risk Advisors.</p>
+          <div class="exp-tags">
+            <span class="tag">SOX</span><span class="tag">Control Testing</span><span class="tag">Risk Assessment</span><span class="tag">Issue Validation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <p class="exp-company">Truist Financial</p>
+          <p class="exp-date">May 2023 – Mar 2025</p>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Associate Vice President, Governance & Control Office</h3>
+          <p class="exp-desc">Led design and continuous improvement of control monitoring across all risk types. Conducted key control assessments aligned to enterprise deliverables, incorporated 2nd line testing, SOX, and complaints reporting into control environment assessments, and communicated material issues with root cause analysis to senior management.</p>
+          <div class="exp-tags">
+            <span class="tag">Governance</span><span class="tag">Operational Risk</span><span class="tag">2nd Line Testing</span><span class="tag">Control Monitoring</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <p class="exp-company">Google</p>
+          <p class="exp-date">Jan 2021 – Mar 2023</p>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Infrastructure Cloud Consultant, Professional Services</h3>
+          <p class="exp-desc">Performed pre-migration risk assessments for enterprise applications moving to Google Cloud. Mapped applications against GDPR, PCI, and HIPAA compliance standards, identified control weaknesses, established resource hierarchy and org policies, and provided remediation guidance to reduce regulatory and operational risk.</p>
+          <div class="exp-tags">
+            <span class="tag">GCP</span><span class="tag">GDPR</span><span class="tag">PCI</span><span class="tag">HIPAA</span><span class="tag">Cloud Migration</span><span class="tag">IAM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <p class="exp-company">Amazon Web Services</p>
+          <p class="exp-date">May 2020 – Dec 2021</p>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Cloud Infrastructure Consultant, Professional Services</h3>
+          <p class="exp-desc">Led migration planning and design for complex enterprise applications at Takeda Pharmaceuticals — migrating 4 critical apps from on-premise to AWS. Delivered significantly under budget ($519K budgeted → $388K actual, 16.5% under). Maintained RAID logs and drove collaboration across 170+ dependent applications.</p>
+          <div class="exp-tags">
+            <span class="tag">AWS</span><span class="tag">Migration</span><span class="tag">RAID Logs</span><span class="tag">Disaster Recovery</span><span class="tag">Jira</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <p class="exp-company">Accenture</p>
+          <p class="exp-date">Jun 2017 – Jun 2019</p>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Functional Tester</h3>
+          <p class="exp-desc">Developed QlikView reporting dashboards used by 400+ managers for data-driven decisions. Achieved 87% automation of regression test scripts. Built a Microsoft Dynamics 365 web application for a UK-based Ombudsman to manage consumer complaints.</p>
+          <div class="exp-tags">
+            <span class="tag">QlikView</span><span class="tag">Test Automation</span><span class="tag">MS Dynamics 365</span><span class="tag">Dashboard Development</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Skills & Certifications</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Risk & Compliance</p>
+        <div class="skill-item"><span class="skill-dot"></span>Internal Control Evaluation</div>
+        <div class="skill-item"><span class="skill-dot"></span>SOX Compliance</div>
+        <div class="skill-item"><span class="skill-dot"></span>Issue Validation</div>
+        <div class="skill-item"><span class="skill-dot"></span>Regulatory Risk Management</div>
+        <div class="skill-item"><span class="skill-dot"></span>Operational Risk Frameworks</div>
+        <div class="skill-item"><span class="skill-dot"></span>NIST, GDPR, PCI, HIPAA</div>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Cloud & Infrastructure</p>
+        <div class="skill-item"><span class="skill-dot"></span>AWS (EC2, IAM, S3, Lambda)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Google Cloud Platform</div>
+        <div class="skill-item"><span class="skill-dot"></span>Cloud Migration & Planning</div>
+        <div class="skill-item"><span class="skill-dot"></span>Infrastructure Modernization</div>
+        <div class="skill-item"><span class="skill-dot"></span>Disaster Recovery Design</div>
+        <div class="skill-item"><span class="skill-dot"></span>SDLC & Agile Delivery</div>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Data & Analytics</p>
+        <div class="skill-item"><span class="skill-dot"></span>SQL & SAS</div>
+        <div class="skill-item"><span class="skill-dot"></span>Tableau & Power BI</div>
+        <div class="skill-item"><span class="skill-dot"></span>Python (Data Analysis)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Trend & Anomaly Analysis</div>
+        <div class="skill-item"><span class="skill-dot"></span>QlikView Dashboards</div>
+        <div class="skill-item"><span class="skill-dot"></span>Test Automation Scripting</div>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Tools & Platforms</p>
+        <div class="skill-item"><span class="skill-dot"></span>Archer (GRC)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Jira & Confluence</div>
+        <div class="skill-item"><span class="skill-dot"></span>Asana</div>
+        <div class="skill-item"><span class="skill-dot"></span>MS Dynamics 365</div>
+        <div class="skill-item"><span class="skill-dot"></span>Microsoft SQL Server</div>
+        <div class="skill-item"><span class="skill-dot"></span>Google Workspace</div>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Frameworks</p>
+        <div class="skill-item"><span class="skill-dot"></span>NIST 800 Series</div>
+        <div class="skill-item"><span class="skill-dot"></span>CIS Benchmarks</div>
+        <div class="skill-item"><span class="skill-dot"></span>FedRAMP Controls</div>
+        <div class="skill-item"><span class="skill-dot"></span>COBIT</div>
+        <div class="skill-item"><span class="skill-dot"></span>Scrum / Agile</div>
+        <div class="skill-item"><span class="skill-dot"></span>RAID Methodology</div>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title">Education</p>
+        <div class="skill-item"><span class="skill-dot"></span>MS Data Science & Analytics</div>
+        <div class="skill-item"><span class="skill-dot"></span>Georgia State University</div>
+        <div class="skill-item"><span class="skill-dot"></span>GPA 3.83 / 4.0 (Honors)</div>
+        <div class="skill-item"><span class="skill-dot"></span>BE Computer Engineering</div>
+        <div class="skill-item"><span class="skill-dot"></span>MITS, India (First Division)</div>
+      </div>
+
+    </div>
+
+    <div class="cert-badges reveal" style="margin-top: 3rem;">
+      <span class="cert-badge">Certified Scrum Master</span>
+      <span class="cert-badge">GCP Professional Data Engineer</span>
+      <span class="cert-badge">GCP Professional Cloud Architect</span>
+      <span class="cert-badge">AWS Cloud Practitioner</span>
+      <span class="cert-badge">AWS Developer Associate</span>
+      <span class="cert-badge">AWS Solutions Architect Associate</span>
+      <span class="cert-badge">AWS SysOps Administrator</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <h2 class="section-title">GitHub Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="projects-intro reveal">
+      Using code as an audit and risk tool — each project below demonstrates a technical capability directly relevant to cybersecurity audit, cloud risk assessment, and data-driven compliance work.
+    </p>
+    <div class="projects-grid">
+
+      <a href="#" class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🔐</span>
+          <span class="project-status">In Progress</span>
+        </div>
+        <h3 class="project-name">IAM Audit Checker</h3>
+        <p class="project-desc">Python tool that connects to AWS, enumerates IAM users and roles, and flags overprivileged access, dormant accounts, and missing MFA — with a risk-rated output report.</p>
+        <div class="project-tech">
+          <span class="tech-chip">Python</span><span class="tech-chip">AWS Boto3</span><span class="tech-chip">IAM</span><span class="tech-chip">CIS Benchmarks</span>
+        </div>
+      </a>
+
+      <a href="#" class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">📊</span>
+          <span class="project-status">In Progress</span>
+        </div>
+        <h3 class="project-name">Anomaly Detection for Audit</h3>
+        <p class="project-desc">Jupyter Notebook demonstrating how auditors can use pandas and statistical analysis to identify outliers, trend breaks, and anomalies in financial or transaction datasets.</p>
+        <div class="project-tech">
+          <span class="tech-chip">Python</span><span class="tech-chip">Pandas</span><span class="tech-chip">Matplotlib</span><span class="tech-chip">Jupyter</span>
+        </div>
+      </a>
+
+      <a href="#" class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🗺️</span>
+          <span class="project-status">In Progress</span>
+        </div>
+        <h3 class="project-name">NIST Controls Mapper</h3>
+        <p class="project-desc">CLI tool that maps cloud environment configurations to NIST 800-53 and CIS Benchmark controls, outputs a color-coded compliance status report per control family.</p>
+        <div class="project-tech">
+          <span class="tech-chip">Python</span><span class="tech-chip">NIST 800-53</span><span class="tech-chip">CIS</span><span class="tech-chip">FedRAMP</span>
+        </div>
+      </a>
+
+      <a href="#" class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">📋</span>
+          <span class="project-status">In Progress</span>
+        </div>
+        <h3 class="project-name">Risk Assessment Toolkit</h3>
+        <p class="project-desc">Reusable risk assessment matrix with a Python scoring engine. Input control data via CSV, receive a risk-rated output with likelihood × impact scoring and remediation priority tiers.</p>
+        <div class="project-tech">
+          <span class="tech-chip">Python</span><span class="tech-chip">Excel/CSV</span><span class="tech-chip">Risk Matrix</span><span class="tech-chip">Automation</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="github-cta reveal">
+      <a href="https://github.com/" target="_blank" class="github-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        View GitHub Profile
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h3 class="contact-heading">Let's <em>connect</em> and collaborate.</h3>
+        <p class="contact-subtext">
+          Whether you're looking for a senior risk advisor, exploring cloud compliance partnerships, or want to discuss audit automation — I'd love to hear from you.
+        </p>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:akhyashukla18@gmail.com" class="contact-link-item">
+          <span class="contact-link-icon">✉️</span>
+          <div>
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">akhyashukla18@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:4708752326" class="contact-link-item">
+          <span class="contact-link-icon">📞</span>
+          <div>
+            <span class="contact-link-label">Phone</span>
+            <span class="contact-link-value">(470) 875-2326</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/akhya-shukla-698248155/" target="_blank" class="contact-link-item">
+          <span class="contact-link-icon">💼</span>
+          <div>
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">akhya-shukla-698248155</span>
+          </div>
+        </a>
+        <a href="https://github.com/" target="_blank" class="contact-link-item">
+          <span class="contact-link-icon">🐙</span>
+          <div>
+            <span class="contact-link-label">GitHub</span>
+            <span class="contact-link-value">github.com/akhyashukla</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Akhya Shukla</span>
+    <span>Risk · Cloud · Data · Audit</span>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth active nav
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
